@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hi Odyssey Pre-K!</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #1a1a2e;
+        overflow: hidden;
+        font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+      }
+
+      #big-button {
+        font-family: inherit;
+        font-size: clamp(28px, 6vw, 64px);
+        font-weight: bold;
+        color: white;
+        background: #e63946;
+        border: 8px solid #fff;
+        border-radius: 40px;
+        padding: 40px 70px;
+        cursor: pointer;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        box-shadow:
+          0 8px 0 #a8252f,
+          0 12px 30px rgba(0, 0, 0, 0.4);
+        transition:
+          background 0.3s,
+          transform 0.1s,
+          box-shadow 0.1s;
+        position: relative;
+        z-index: 10;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #big-button:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 11px 0 #a8252f,
+          0 16px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      #big-button:active {
+        transform: translateY(4px);
+        box-shadow:
+          0 4px 0 #a8252f,
+          0 6px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .confetti {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+        pointer-events: none;
+        z-index: 100;
+        animation: confetti-fall linear forwards;
+      }
+
+      @keyframes confetti-fall {
+        0% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="big-button">Hi Odyssey Pre-K! 👋</button>
+
+    <script>
+      const button = document.getElementById("big-button")
+
+      const colors = [
+        "#e63946",
+        "#f77f00",
+        "#fcbf49",
+        "#2ec4b6",
+        "#6a4c93",
+        "#1982c4",
+        "#ff595e",
+        "#8ac926",
+        "#ff70a6",
+        "#00f5d4",
+        "#e9c46a",
+        "#264653",
+      ]
+
+      const buttonColors = [
+        "#e63946",
+        "#f77f00",
+        "#2ec4b6",
+        "#6a4c93",
+        "#1982c4",
+        "#8ac926",
+        "#ff70a6",
+        "#ff595e",
+      ]
+
+      const shadowColors = {
+        "#e63946": "#a8252f",
+        "#f77f00": "#b35900",
+        "#2ec4b6": "#1e8a80",
+        "#6a4c93": "#4a3568",
+        "#1982c4": "#11608f",
+        "#8ac926": "#6a9a1d",
+        "#ff70a6": "#cc5a85",
+        "#ff595e": "#cc4347",
+      }
+
+      let currentColorIndex = 0
+
+      function shootConfetti() {
+        const rect = button.getBoundingClientRect()
+        const originX = rect.left + rect.width / 2
+        const originY = rect.top + rect.height / 2
+
+        for (let i = 0; i < 80; i++) {
+          const el = document.createElement("div")
+          el.classList.add("confetti")
+
+          const color = colors[Math.floor(Math.random() * colors.length)]
+          const size = Math.random() * 10 + 6
+          const shape = Math.random()
+
+          el.style.width = size + "px"
+          el.style.height = shape > 0.5 ? size + "px" : size * 0.5 + "px"
+          el.style.backgroundColor = color
+          el.style.borderRadius = shape > 0.8 ? "50%" : "2px"
+          el.style.left = originX + "px"
+          el.style.top = originY + "px"
+
+          document.body.appendChild(el)
+
+          const angle = Math.random() * Math.PI * 2
+          const velocity = Math.random() * 600 + 300
+          const vx = Math.cos(angle) * velocity
+          const vy = Math.sin(angle) * velocity - 200
+          const spin = (Math.random() - 0.5) * 720
+          const duration = Math.random() * 1500 + 1500
+
+          el.style.animationDuration = duration + "ms"
+
+          let start = null
+          const gravity = 800
+
+          function animate(ts) {
+            if (!start) start = ts
+            const t = (ts - start) / 1000
+
+            const x = originX + vx * t
+            const y = originY + vy * t + 0.5 * gravity * t * t
+            const rot = spin * t
+
+            el.style.left = x + "px"
+            el.style.top = y + "px"
+            el.style.transform = `rotate(${rot}deg)`
+
+            if (t * 1000 < duration) {
+              requestAnimationFrame(animate)
+            } else {
+              el.remove()
+            }
+          }
+
+          requestAnimationFrame(animate)
+        }
+      }
+
+      button.addEventListener("click", () => {
+        currentColorIndex = (currentColorIndex + 1) % buttonColors.length
+        const newColor = buttonColors[currentColorIndex]
+        button.style.background = newColor
+        button.style.boxShadow = `0 8px 0 ${shadowColors[newColor]}, 0 12px 30px rgba(0,0,0,0.4)`
+
+        shootConfetti()
+      })
+    </script>
+  </body>
+</html>
